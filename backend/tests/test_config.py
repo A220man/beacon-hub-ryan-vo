@@ -45,6 +45,17 @@ def test_settings_effective_oidc_issuer():
     assert s.effective_oidc_issuer == "https://custom.issuer"
 
 
+def test_settings_effective_oidc_issuer_precedence():
+    """When both oidc_issuer and keycloak settings are provided,
+    oidc_issuer takes precedence."""
+    s = Settings(
+        oidc_issuer="https://custom.issuer",
+        keycloak_url="http://kc:8080",
+        keycloak_realm="realm",
+    )
+    assert s.effective_oidc_issuer == "https://custom.issuer"
+
+
 def test_settings_llm_defaults():
     s = Settings()
     assert s.llm_provider == "openai-compatible"
